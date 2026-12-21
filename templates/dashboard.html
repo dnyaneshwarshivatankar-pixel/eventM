@@ -1,0 +1,36 @@
+{% extends "index.html" %} {% block content %}
+<h2 class="h4">Welcome, {{ session.name }}</h2>
+<div class="row g-3">
+  {% for label, value in [('Total events', names|length), ('Awaiting approval',
+  by_status['Quoted']), ('Approved events', by_status['Approved']), ('Approved
+  value', approved|money)] %}
+  <div class="col-md-3">
+    <div class="card card-body">
+      {{ label }}<strong class="fs-3">{{ value }}</strong>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="col-md-5">
+    <div class="card card-body"><canvas id="status"></canvas></div>
+  </div>
+  <div class="col-md-7">
+    <div class="card card-body"><canvas id="types"></canvas></div>
+  </div>
+  <div class="col-12">
+    <div class="card card-body"><canvas id="money"></canvas></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const draw = (id, type, labels, datasets) =>
+    new Chart(document.getElementById(id), { type, data: { labels, datasets } });
+  draw("status", "doughnut", {{ by_status.keys()|list|tojson }},
+    [{ data: {{ by_status.values()|list|tojson }}, backgroundColor: ["#9aa3bd", "#e8a33d", "#2e8b6d", "#c4485a"] }]);
+  draw("types", "bar", {{ by_type.keys()|list|tojson }},
+    [{ label: "Events by type", data: {{ by_type.values()|list|tojson }}, backgroundColor: "#2f45a8" }]);
+  draw("money", "bar", {{ names|tojson }}, [
+    { label: "Budget", data: {{ budgets|tojson }}, backgroundColor: "#2f45a8" },
+    { label: "Final cost", data: {{ totals|tojson }}, backgroundColor: "#e8a33d" }
+  ]);
+</script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "index.html" %} {% block content %}
+<div class="card table-responsive">
+  <table class="table align-middle mb-0">
+    <tr>
+      <th>Event</th>
+      <th>Guest</th>
+      <th>Budget</th>
+      <th>Final cost</th>
+      <th>Status</th>
+      <th>Decision</th>
+    </tr>
+    {% for e in events %}
+    <tr>
+      <td>{{ e.name }}</td>
+      <td>{{ e.guest }}</td>
+      <td>{{ e.budget|money }}</td>
+      <td class="{% if e.total > e.budget %}text-danger{% endif %}">
+        {{ e.total|money }}
+      </td>
+      <td>{{ e.status }}</td>
+      <td>
+        {% if session.role is eq('guest') and e.status is eq('Quoted') %}
+        <form method="post" action="/budgets/{{ e.id }}/decide">
+          {{ csrf_field }}
+          <input
+            type="hidden"
+            name="total"
+            value="{{ '%.2f'|format(e.total) }}"
+          />
+          <button class="btn btn-sm btn-success" name="choice" value="Approved">
+            Approve
+          </button>
+          <button
+            class="btn btn-sm btn-outline-danger"
+            name="choice"
+            value="Rejected"
+          >
+            Reject
+          </button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6">No events found.</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

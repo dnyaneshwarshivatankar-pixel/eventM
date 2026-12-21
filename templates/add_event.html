@@ -1,0 +1,43 @@
+{% extends "index.html" %} {% block content %}
+<form method="post" class="card card-body narrow gap-2">
+  <h2 class="h4">{{ 'Edit' if event else 'Add' }} event</h2>
+  {{ csrf_field }}
+  <input
+    class="form-control"
+    name="name"
+    placeholder="Event name"
+    value="{{ data.name }}"
+    required
+  />
+  <select class="form-select" name="type" aria-label="Type">
+    {% for t in types %}
+    <option {% if data.type is eq(t) %}selected{% endif %}>{{ t }}</option>
+    {% endfor %}
+  </select>
+  <input
+    class="form-control"
+    type="date"
+    name="date"
+    value="{{ data.date }}"
+    aria-label="Date"
+    required
+  />
+  <input
+    class="form-control"
+    name="venue"
+    placeholder="Venue"
+    value="{{ data.venue }}"
+    required
+  />
+  <input
+    class="form-control"
+    type="number"
+    name="people"
+    min="1"
+    placeholder="Number of people"
+    value="{{ data.people }}"
+    required
+  />
+  <button class="btn btn-primary">Save event</button>
+</form>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "index.html" %} {% block content %}
+<form class="d-flex gap-2 mb-3">
+  <select class="form-select" name="event_id" aria-label="Event" required>
+    <option value="">Choose an event</option>
+    {% for e in events %}
+    <option
+      value="{{ e.id }}"
+      {%
+      if
+      event
+      and
+      e.id
+      is
+      eq(event.id)
+      %}selected{%
+      endif
+      %}
+    >
+      {{ e.name }} ({{ e.guest }})
+    </option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary">Open</button>
+</form>
+{% if event %}
+<p>
+  Budget: <strong>{{ event.budget|money }}</strong> | Final cost:
+  <strong>{{ event.total|money }}</strong> | {{ event.status }}
+</p>
+{% for c in costs %}
+<form method="post" class="d-flex flex-wrap gap-2 mb-2">
+  {{ csrf_field }}
+  <input type="hidden" name="event_id" value="{{ event.id }}" />
+  <input type="hidden" name="cost_id" value="{{ c.id }}" />
+  <input
+    class="form-control w-auto"
+    name="item"
+    value="{{ c.item }}"
+    aria-label="Item"
+    required
+  />
+  <input
+    class="form-control w-auto"
+    type="number"
+    name="qty"
+    min="1"
+    value="{{ c.qty }}"
+    aria-label="Quantity"
+    required
+  />
+  <input
+    class="form-control w-auto"
+    type="number"
+    name="price"
+    min="0"
+    step="0.01"
+    value="{{ c.price }}"
+    aria-label="Unit price"
+    required
+  />
+  <button class="btn btn-outline-primary" name="action" value="update">
+    Update
+  </button>
+  <button class="btn btn-outline-danger" name="action" value="delete">
+    Delete
+  </button>
+</form>
+{% endfor %}
+<form method="post" class="card card-body d-flex flex-row flex-wrap gap-2 mt-3">
+  {{ csrf_field }}
+  <input type="hidden" name="event_id" value="{{ event.id }}" />
+  <input class="form-control w-auto" name="item" placeholder="Item" required />
+  <input
+    class="form-control w-auto"
+    type="number"
+    name="qty"
+    min="1"
+    placeholder="Qty"
+    required
+  />
+  <input
+    class="form-control w-auto"
+    type="number"
+    name="price"
+    min="0"
+    step="0.01"
+    placeholder="Unit price"
+    required
+  />
+  <button class="btn btn-primary" name="action" value="add">Add cost</button>
+</form>
+{% endif %} {% endblock %}

@@ -1,0 +1,15 @@
+{% extends "index.html" %} {% block content %}
+<form method="post" class="card card-body narrow gap-2">
+  <h2 class="h4">Guest login</h2>
+  {{ csrf_field }}
+  <input class="form-control" name="username" placeholder="Username" required />
+  <input
+    class="form-control"
+    type="password"
+    name="password"
+    placeholder="Password"
+    required
+  />
+  <button class="btn btn-primary">Log in</button>
+</form>
+{% endblock %}

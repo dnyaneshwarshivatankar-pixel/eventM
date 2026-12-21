@@ -1,0 +1,37 @@
+{% extends "index.html" %} {% block content %}
+<form method="post" class="card card-body narrow gap-2">
+  <h2 class="h4">Profile: {{ user.username }}</h2>
+  {{ csrf_field }}
+  <input
+    class="form-control"
+    name="name"
+    value="{{ user.name }}"
+    aria-label="Name"
+    required
+  />
+  <input
+    class="form-control"
+    type="email"
+    name="email"
+    value="{{ user.email }}"
+    aria-label="Email"
+    required
+  />
+  <input
+    class="form-control"
+    type="tel"
+    name="phone"
+    value="{{ user.phone }}"
+    aria-label="Phone"
+    required
+  />
+  <input
+    class="form-control"
+    type="password"
+    name="password"
+    placeholder="Current password"
+    required
+  />
+  <button class="btn btn-primary">Update profile</button>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "index.html" %} {% block content %}
+<form method="post" class="card card-body narrow gap-2">
+  <h2 class="h4">Register</h2>
+  {{ csrf_field }}
+  <select class="form-select" name="role" aria-label="Role">
+    <option value="guest">Guest</option>
+    <option value="manager">Manager</option>
+  </select>
+  <input class="form-control" name="username" placeholder="Username" required />
+  <input class="form-control" name="name" placeholder="Full name" required />
+  <input
+    class="form-control"
+    type="email"
+    name="email"
+    placeholder="Email"
+    required
+  />
+  <input
+    class="form-control"
+    type="tel"
+    name="phone"
+    placeholder="Phone"
+    required
+  />
+  <input
+    class="form-control"
+    type="password"
+    name="password"
+    placeholder="Password (8+ characters)"
+    minlength="8"
+    required
+  />
+  <input
+    class="form-control"
+    type="password"
+    name="code"
+    placeholder="Access code (managers only)"
+  />
+  <button class="btn btn-primary">Register</button>
+</form>
+{% endblock %}
